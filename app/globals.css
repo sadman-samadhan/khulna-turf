@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Khulna Turf design tokens — light, fresh, pitch-green
+   ------------------------------------------------------------------ */
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-outfit), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --color-pitch-50: #effcf4;
+  --color-pitch-100: #d8f7e3;
+  --color-pitch-200: #b3edcb;
+  --color-pitch-300: #7fdeaa;
+  --color-pitch-400: #45c682;
+  --color-pitch-500: #20ab65;
+  --color-pitch-600: #148a50;
+  --color-pitch-700: #126d43;
+  --color-pitch-800: #125738;
+  --color-pitch-900: #10482f;
+  --color-pitch-950: #052819;
+
+  --color-canvas: #f6f8f6;
+  --color-ink: #0f1a14;
+
+  --shadow-soft: 0 1px 2px rgb(16 24 20 / 0.04), 0 4px 16px -4px rgb(16 24 20 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(16 24 20 / 0.04), 0 18px 40px -12px rgb(16 72 47 / 0.22);
+
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.4s ease-out both;
+  --animate-scale-in: scale-in 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: var(--color-pitch-200);
+  color: var(--color-pitch-950);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-pitch-500);
+  outline-offset: 2px;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 select-none cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98];
+}
+
+@utility badge {
+  @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+}
+
+/* ------------------------------------------------------------------
+   Reusable components
+   ------------------------------------------------------------------ */
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .card {
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-[var(--shadow-soft)];
+  }
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:border-pitch-200 hover:shadow-[var(--shadow-lift)];
+  }
+
+  .btn-primary {
+    @apply btn bg-pitch-600 text-white shadow-sm shadow-pitch-600/25 hover:bg-pitch-700 hover:shadow-md hover:shadow-pitch-600/30;
+  }
+  .btn-secondary {
+    @apply btn border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50;
+  }
+  .btn-ghost {
+    @apply btn text-slate-600 hover:bg-slate-100 hover:text-slate-900;
+  }
+  .btn-danger {
+    @apply btn border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100;
+  }
+  .btn-sm {
+    @apply rounded-lg px-3 py-1.5 text-xs;
+  }
+  .btn-lg {
+    @apply rounded-2xl px-6 py-3.5 text-base;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-sm shadow-slate-900/[0.02] transition outline-none focus:border-pitch-500 focus:ring-4 focus:ring-pitch-500/15 disabled:bg-slate-50 disabled:text-slate-500;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-slate-700;
+  }
+  .hint {
+    @apply mt-1 text-xs text-slate-500;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600;
+  }
+  .badge-green { @apply badge bg-pitch-50 text-pitch-700 ring-1 ring-pitch-200; }
+  .badge-amber { @apply badge bg-amber-50 text-amber-700 ring-1 ring-amber-200; }
+  .badge-red { @apply badge bg-rose-50 text-rose-700 ring-1 ring-rose-200; }
+  .badge-blue { @apply badge bg-sky-50 text-sky-700 ring-1 ring-sky-200; }
+  .badge-slate { @apply badge bg-slate-100 text-slate-600 ring-1 ring-slate-200; }
+  .badge-violet { @apply badge bg-violet-50 text-violet-700 ring-1 ring-violet-200; }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-pitch-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-pitch-700 ring-1 ring-pitch-200;
+  }
+  .section-title {
+    @apply text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl;
+  }
+
+  .table-base {
+    @apply w-full text-left text-sm;
+  }
+  .table-base thead {
+    @apply bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500;
+  }
+  .table-base th {
+    @apply px-4 py-3;
+  }
+  .table-base td {
+    @apply px-4 py-3.5 align-top;
+  }
+  .table-base tbody tr {
+    @apply border-t border-slate-100 transition-colors hover:bg-slate-50/70;
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-slate-200/70;
+  }
+}
+
+/* Subtle turf stripes used behind hero sections */
+.bg-pitch-stripes {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgb(32 171 101 / 0.05) 0px,
+    rgb(32 171 101 / 0.05) 48px,
+    transparent 48px,
+    transparent 96px
+  );
+}
+
+.bg-grid {
+  background-image: linear-gradient(rgb(15 26 20 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(15 26 20 / 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Hide scrollbar for horizontal chip rows while keeping them scrollable */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  header, footer, .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+}
